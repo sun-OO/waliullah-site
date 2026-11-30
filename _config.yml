@@ -6,7 +6,7 @@ bismillah: true        # set to false to hide the line at the top of the home pa
 lang: en
 # For a project repo (username.github.io/repo-name) set baseurl: "/repo-name"
 # For a repo named username.github.io leave it empty.
-baseurl: ""
+baseurl: "/waliullah-site"
 url: ""
 
 collections:
