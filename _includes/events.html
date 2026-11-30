@@ -1,0 +1,12 @@
+{% assign lim = include.limit | default: 1000 %}
+{% assign sorted = site.events | sort: "date" | reverse %}
+{% if sorted.size == 0 %}<p class="empty">No events yet.</p>{% endif %}
+<div class="events">
+{% for e in sorted limit: lim %}
+  <a class="event" href="{{ e.url | relative_url }}">
+    {% if e.photos and e.photos.size > 0 %}<img src="{{ e.photos[0] | relative_url }}" alt="" loading="lazy">{% else %}<span class="noimg"></span>{% endif %}
+    <strong dir="auto">{{ e.title }}</strong>
+    <time datetime="{{ e.date | date_to_xmlschema }}">{{ e.date | date: "%-d %B %Y" }}</time>
+  </a>
+{% endfor %}
+</div>

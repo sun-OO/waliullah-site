@@ -1,0 +1,31 @@
+# ---- Edit these three lines first ----
+title: Waliullah
+description: Writings, reflections and events.
+bismillah: true        # set to false to hide the line at the top of the home page
+
+lang: en
+# For a project repo (username.github.io/repo-name) set baseurl: "/repo-name"
+# For a repo named username.github.io leave it empty.
+baseurl: ""
+url: ""
+
+collections:
+  blog:
+    output: true
+    permalink: /blog/:name/
+  writings:
+    output: true
+    permalink: /writings/:name/
+  events:
+    output: true
+    permalink: /events/:name/
+
+defaults:
+  - scope: { path: "", type: blog }
+    values: { layout: entry }
+  - scope: { path: "", type: writings }
+    values: { layout: entry }
+  - scope: { path: "", type: events }
+    values: { layout: entry }
+
+exclude: [README.md, .pages.yml]

@@ -1,0 +1,12 @@
+{% assign lim = include.limit | default: 1000 %}
+{% assign sorted = include.items | sort: "date" | reverse %}
+{% if sorted.size == 0 %}<p class="empty">Nothing here yet.</p>{% endif %}
+<ul class="entries">
+{% for item in sorted limit: lim %}
+  <li>
+    <a href="{{ item.url | relative_url }}" dir="auto">{{ item.title }}</a>
+    <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%-d %B %Y" }}</time>
+    {% if item.summary %}<p dir="auto">{{ item.summary }}</p>{% endif %}
+  </li>
+{% endfor %}
+</ul>

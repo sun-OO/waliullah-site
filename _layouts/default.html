@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.summary | default: site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/><rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)"/></svg>
+    <span>{{ site.title }}</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="{{ '/blog/' | relative_url }}">Blog</a>
+    <a href="{{ '/writings/' | relative_url }}">Writings</a>
+    <a href="{{ '/events/' | relative_url }}">Events</a>
+    <a href="{{ '/about/' | relative_url }}">About</a>
+  </nav>
+</header>
+<main id="main">
+{{ content }}
+</main>
+<footer class="foot">&copy; {{ 'now' | date: "%Y" }} {{ site.title }}</footer>
+</body>
+</html>
