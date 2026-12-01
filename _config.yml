@@ -29,3 +29,5 @@ defaults:
     values: { layout: entry }
 
 exclude: [README.md, .pages.yml]
+
+photo: /assets/uploads/waliullah.jpg
